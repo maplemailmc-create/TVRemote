@@ -1,0 +1,25 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build IPA
+        env:
+          APP_NAME: TVRemote
+        run: bash Scripts/build.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TVRemote.ipa
+          path: TVRemote.ipa
+          retention-days: 7
