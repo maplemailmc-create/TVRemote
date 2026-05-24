@@ -42,7 +42,7 @@ final class TVDiscovery {
 
         connection?.stateUpdateHandler = { [weak self] state in
             guard case .ready = state else { return }
-            self?.connection?.send(content: msearch.data(using: .utf8)) { _ in }
+            self?.connection?.send(content: msearch.data(using: .utf8), completion: .contentProcessed({ _ in }))
         }
         connection?.start(queue: .global())
     }

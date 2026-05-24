@@ -59,14 +59,6 @@ final class LGController: NSObject, TVController, URLSessionWebSocketDelegate {
     func sendKey(_ key: RemoteKey) async throws {
         let buttonName = lgButtonName(for: key)
         requestId += 1
-        let request: [String: Any] = [
-            "id": "key_\(requestId)",
-            "type": "request",
-            "uri": "ssap://com.webos.service.networkinput/getPointerInputSocket",
-            "payload": [:]
-        ]
-
-        // Actually send button press via the remote control service
         let btnRequest: [String: Any] = [
             "id": "btn_\(requestId)",
             "type": "request",
