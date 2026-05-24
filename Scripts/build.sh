@@ -36,6 +36,16 @@ chmod +x "$APP_NAME.app/$APP_NAME"
 cp "$PROJECT_DIR/Info.plist" "$APP_NAME.app/Info.plist"
 echo "APPL????" > "$APP_NAME.app/PkgInfo"
 
+# Copy app icons
+if [ -f "$PROJECT_DIR/AppIcon.png" ]; then
+    cp "$PROJECT_DIR/AppIcon.png" "$APP_NAME.app/AppIcon.png"
+    # Copy sized variants
+    for f in "$PROJECT_DIR"/AppIcon*@*.png; do
+        [ -f "$f" ] && cp "$f" "$APP_NAME.app/$(basename "$f")"
+    done
+    echo "📱 App icons copied"
+fi
+
 # LaunchScreen storyboard
 mkdir -p "$APP_NAME.app/Base.lproj"
 cat > "$APP_NAME.app/Base.lproj/LaunchScreen.storyboard" << 'STORYBOARD'
